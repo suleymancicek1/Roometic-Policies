@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad de Roometic</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #1E3A8A;
+            --primary-hover: #1E40AF;
+            --accent: #FBBF24;
+            --accent-hover: #F59E0B;
+            --bg-dark: #0B1120;
+            --bg-card: #152139;
+            --bg-elevated: #1E293B;
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #64748B;
+            --border: #334155;
+            --radius: 12px;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-primary);
+            background: var(--bg-dark);
+            min-height: 100vh;
+        }
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(21, 33, 57, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            object-fit: cover;
+            box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.28);
+        }
+        .brand-name {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-primary);
+        }
+        .lang-toggle { position: relative; }
+        .lang-toggle-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 8px 14px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+        .lang-toggle-btn:hover, .lang-toggle-btn:focus-visible {
+            border-color: var(--primary);
+            color: var(--text-primary);
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .lang-toggle-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+        }
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 160px;
+            padding: 6px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: all 0.2s ease;
+        }
+        .lang-toggle:focus-within .lang-dropdown,
+        .lang-toggle:hover .lang-dropdown {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .lang-option {
+            display: block;
+            padding: 10px 12px;
+            min-height: 44px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.15s, color 0.15s;
+        }
+        .lang-option:hover { background: var(--bg-elevated); color: var(--text-primary); }
+        .lang-option.active { background: var(--primary); color: var(--text-primary); }
+        .breadcrumb {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 20px 0;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .breadcrumb a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .breadcrumb a:hover { color: var(--accent); }
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+        .content-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 48px;
+            margin-top: 24px;
+        }
+        @media (max-width: 600px) {
+            .content-card { padding: 28px 20px; }
+        }
+        .page-title {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .last-updated {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-top: 40px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+        }
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-top: 28px;
+            margin-bottom: 12px;
+        }
+        p { color: var(--text-secondary); margin-bottom: 16px; font-size: 16px; }
+        ul, ol { margin-left: 24px; margin-bottom: 20px; color: var(--text-secondary); }
+        li { margin-bottom: 10px; }
+        strong { color: var(--text-primary); font-weight: 600; }
+        a { color: var(--accent); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+        a:hover { color: var(--accent-hover); }
+        .highlight, .warning, .contact, .highlight-box, .warning-box, .contact-box, .steps {
+            padding: 20px 24px;
+            border-radius: 12px;
+            margin: 28px 0;
+        }
+        .highlight, .highlight-box {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.3), rgba(30, 64, 175, 0.15));
+            border-left: 4px solid var(--primary);
+        }
+        .warning, .warning-box {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.1));
+            border-left: 4px solid var(--accent);
+        }
+        .warning h3, .warning-box h3 { color: var(--accent); margin-top: 0; }
+        .contact, .contact-box {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(22, 163, 74, 0.08));
+            border-left: 4px solid #22C55E;
+        }
+        .contact h3, .contact-box h3 { color: #22C55E; margin-top: 0; }
+        .steps {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border);
+        }
+        .steps h2 { margin-top: 0; border-bottom: none; padding-bottom: 0; }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 28px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+        hr { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+        .site-footer {
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index-es.html" class="brand">
+                <img src="icon.png" alt="" class="brand-icon">
+                <span class="brand-name">Roometic</span>
+            </a>
+            <div class="lang-toggle">
+                <button type="button" class="lang-toggle-btn" aria-label="Cambiar idioma">
+                    <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    <span>ES</span>
+                </button>
+                <nav class="lang-dropdown" aria-label="Selección de idioma">
+                    <a href="index.html" class="lang-option">🇹🇷 Türkçe</a>
+                    <a href="index-en.html" class="lang-option">🇬🇧 English</a>
+                    <a href="index-de.html" class="lang-option">🇩🇪 Deutsch</a>
+                    <a href="index-es.html" class="lang-option active">🇪🇸 Español</a>
+                    <a href="index-fr.html" class="lang-option">🇫🇷 Français</a>
+                    <a href="index-ru.html" class="lang-option">🇷🇺 Русский</a>
+                    <a href="index-zh.html" class="lang-option">🇨🇳 中文</a>
+                    <a href="index-ar.html" class="lang-option">🇸🇦 العربية</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index-es.html">Inicio</a> / <span>Política de privacidad</span>
+    </nav>
+
+    <main>
+        <article class="content-card">
+            <h1 class="page-title">Política de Privacidad de Roometic</h1>
+            <p class="last-updated"><strong>Última actualización:</strong> 23 de noviembre de 2026</p>
+
+            <h2>1. Introducción</h2>
+        <p><strong>Roometic</strong> es una aplicación de diseño y distribución de habitaciones impulsada por IA. Esta política de privacidad explica cómo se recopilan, procesan y protegen sus datos personales cuando utiliza nuestra aplicación.</p>
+        <p>Al utilizar nuestra aplicación, acepta esta política de privacidad.</p>
+
+        <h2>2. Datos que Recopilamos</h2>
+
+        <h3>2.1 Información de la Cuenta</h3>
+        <p>Al crear una cuenta, recopilamos:</p>
+        <ul>
+            <li><strong>Dirección de correo electrónico</strong> (obligatorio) - para verificación y comunicación</li>
+            <li><strong>Nombre</strong> (opcional) - para personalización del perfil</li>
+            <li><strong>Foto de perfil</strong> (opcional) - para personalización del perfil</li>
+            <li><strong>Información de la cuenta de Google</strong> - cuando inicia sesión con Google</li>
+        </ul>
+
+        <h3>2.2 Datos de Habitaciones y Diseños</h3>
+        <p>Para las funciones principales de la aplicación, recopilamos:</p>
+        <ul>
+            <li><strong>Medidas de la habitación</strong> - ancho, largo, altura del techo</li>
+            <li><strong>Elementos fijos</strong> - puertas, ventanas, radiadores, aire acondicionado, columnas</li>
+            <li><strong>Detalles de muebles</strong> - tipo, dimensiones, nombres</li>
+            <li><strong>Fotos de habitaciones</strong> (opcional) - para sugerencias de IA</li>
+            <li><strong>Fotos de muebles</strong> (opcional) - para sugerencias de IA</li>
+            <li><strong>Diseños guardados</strong> - cuando guarda recomendaciones de IA</li>
+        </ul>
+
+        <h3>2.3 Datos Técnicos</h3>
+        <ul>
+            <li><strong>Información del dispositivo</strong> - modelo, versión del sistema operativo</li>
+            <li><strong>Estadísticas de uso</strong> - para mejorar el rendimiento de la aplicación</li>
+            <li><strong>Informes de errores</strong> - para detectar y solucionar problemas</li>
+        </ul>
+
+        <div class="warning-box">
+            <h3>⚠️ Datos que NO Recopilamos</h3>
+            <p><strong>NO</strong> recopilamos:</p>
+            <ul>
+                <li>Datos de ubicación</li>
+                <li>Identificadores publicitarios</li>
+                <li>Información financiera personal</li>
+                <li>Datos de cuentas de redes sociales (excepto inicio de sesión con Google)</li>
+            </ul>
+        </div>
+
+        <h2>3. Cómo Usamos Sus Datos</h2>
+        <ul>
+            <li>Crear y gestionar su cuenta</li>
+            <li>Proporcionar sugerencias de distribución de habitaciones con IA</li>
+            <li>Guardar y sincronizar sus diseños</li>
+            <li>Mejorar el rendimiento de la aplicación</li>
+            <li>Detectar y solucionar problemas</li>
+            <li>Comunicarnos con usted (soporte, actualizaciones)</li>
+        </ul>
+
+        <h2>4. Compartición de Datos</h2>
+
+        <h3>4.1 Servicios de IA</h3>
+        <div class="highlight-box">
+            <p>Sus fotos de habitaciones y muebles se procesan a través de una <strong>API de IA de terceros</strong> para generar sugerencias de diseño. Estas fotos se utilizan únicamente para generar sugerencias y no se almacenan permanentemente por el proveedor de la API.</p>
+            <p><strong>Nota:</strong> El proveedor de la API de IA puede cambiar. Consulte esta página para actualizaciones.</p>
+        </div>
+
+        <h3>4.2 Proveedores de Servicios</h3>
+        <ul>
+            <li><strong>Firebase Authentication:</strong> Verificación de cuenta y seguridad</li>
+            <li><strong>Firebase Crashlytics:</strong> Seguimiento de errores y estabilidad</li>
+            <li><strong>Google Cloud:</strong> Almacenamiento de datos y servicios backend</li>
+        </ul>
+
+        <h3>4.3 Datos que NO Compartimos</h3>
+        <p>❌ <strong>NO</strong> compartimos sus datos con:</p>
+        <ul>
+            <li>Anunciantes</li>
+            <li>Agentes de datos</li>
+            <li>Empresas de investigación de mercado</li>
+            <li>Otros terceros (excepto cuando sea requerido por ley)</li>
+        </ul>
+
+        <h2>5. Retención y Eliminación de Datos</h2>
+        <ul>
+            <li><strong>Período de retención:</strong> Mientras su cuenta esté activa</li>
+            <li><strong>Derecho de eliminación:</strong> Elimine todos sus datos a través de la función "Eliminar cuenta" en la aplicación o <a href="delete-account.html">esta página</a></li>
+            <li><strong>Eliminación automática:</strong> Las cuentas inactivas se eliminan después de 2 años</li>
+        </ul>
+
+        <div class="contact-box">
+            <h3>Eliminar Cuenta</h3>
+            <p><strong>En la aplicación:</strong> Perfil → Mi Cuenta → Eliminar Cuenta</p>
+            <p><strong>Web:</strong> <a href="delete-account.html">delete-account.html</a></p>
+            <p><strong>Email:</strong> <a href="mailto:suleymanciceek1@gmail.com">suleymanciceek1@gmail.com</a></p>
+        </div>
+
+        <h2>6. Seguridad de los Datos</h2>
+        <p>Tomamos las siguientes medidas para proteger sus datos:</p>
+        <ul>
+            <li>Transmisión de datos cifrada con HTTPS/TLS</li>
+            <li>Reglas de seguridad de Firebase y controles de acceso</li>
+            <li>Análisis de seguridad y actualizaciones regulares</li>
+            <li>Acceso limitado del personal</li>
+        </ul>
+
+        <h2>7. Privacidad de los Niños</h2>
+        <p>La aplicación está diseñada para un público general. Se recomienda supervisión parental para usuarios menores de 16 años. Los padres o tutores deben supervisar el uso de la aplicación por parte de sus hijos.</p>
+        <p>Si descubrimos que se han procesado datos de un menor de 16 años, los eliminaremos inmediatamente.</p>
+
+        <h2>8. Sus Derechos bajo el RGPD (Ciudadanos de la UE)</h2>
+        <p>Según el Reglamento General de Protección de Datos (RGPD), tiene los siguientes derechos:</p>
+        <ul>
+            <li>Derecho de acceso a sus datos</li>
+            <li>Derecho de rectificación</li>
+            <li>Derecho de supresión ("derecho al olvido")</li>
+            <li>Derecho a restringir el procesamiento</li>
+            <li>Derecho a la portabilidad de datos</li>
+            <li>Derecho de oposición</li>
+            <li>Derecho a oponerse a la toma de decisiones automatizada</li>
+        </ul>
+
+        <div class="contact-box">
+            <h3>Responsable del Tratamiento</h3>
+            <p><strong>Nombre:</strong> Süleyman Çiçek</p>
+            <p><strong>Email:</strong> <a href="mailto:suleymanciceek1@gmail.com">suleymanciceek1@gmail.com</a></p>
+            <p><strong>Dirección:</strong> Estambul, Turquía</p>
+            <p><strong>Propósito del procesamiento:</strong> Prestación de servicios de la aplicación y gestión de suscripciones</p>
+        </div>
+
+        <h2>9. Cookies y Tecnologías de Seguimiento</h2>
+        <p>Nuestra aplicación no utiliza cookies. Firebase Analytics y Crashlytics pueden recopilar datos de uso anónimos dentro de la aplicación.</p>
+
+        <h2>10. Enlaces a Terceros</h2>
+        <p>La aplicación puede contener enlaces a sitios web o servicios de terceros. No somos responsables de las políticas de privacidad de esos sitios.</p>
+
+        <h2>11. Cambios en Esta Política</h2>
+        <p>Esta política de privacidad puede actualizarse periódicamente. Los cambios importantes se comunicarán mediante notificaciones en la aplicación. Recomendamos revisar esta página regularmente.</p>
+
+        <h2>12. Contacto</h2>
+        <p>Si tiene preguntas sobre esta política de privacidad o cómo se procesan sus datos, contáctenos:</p>
+
+        <div class="contact-box">
+            <p><strong>Email:</strong> <a href="mailto:suleymanciceek1@gmail.com">suleymanciceek1@gmail.com</a></p>
+            <p><strong>Tiempo de respuesta:</strong> Dentro de 30 días</p>
+        </div>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Roometic – Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
