@@ -1,6 +1,6 @@
-# RoomFit Gizlilik Politikası / Privacy Policy
+# Roometic Gizlilik Politikası / Privacy Policy
 
-Bu depo, RoomFit mobil uygulamasının gizlilik politikası ve hesap silme sayfalarını içerir.
+Bu depo, Roometic mobil uygulamasının gizlilik politikası ve hesap silme sayfalarını içerir.
 
 This repository contains the privacy policy and account deletion pages for the RoomFit mobile app.
 
@@ -30,7 +30,7 @@ This repository contains the privacy policy and account deletion pages for the R
 
 - **Google Play:** https://play.google.com/store/apps/details?id=com.suleymancicek.homedesign
 - **App Store:** (Coming Soon)
-- **GitHub Repo:** https://github.com/suleymancicek1/RoomFit
+- **GitHub Repo:** https://github.com/suleymancicek1/Roometic
 
 ## 📧 İletişim / Contact
 
@@ -38,7 +38,7 @@ This repository contains the privacy policy and account deletion pages for the R
 
 **E-posta / Email:** suleymanciceek1@gmail.com
 
-**Adres / Address:** İstanbul, Türkiye / Turkey
+**Adres / Address:** Adana, Türkiye / Turkey
 
 **Konu / Subject:** Uygulama hizmetlerinin sunulması ve abonelik yönetimi / Providing application services and subscription management
 
@@ -97,7 +97,7 @@ These policies are updated regularly. The last update date is shown on each page
 
 ## 📄 Lisans / License
 
-© 2026 RoomFit - Tüm hakları saklıdır / All rights reserved.
+© 2026 Roometic - Tüm hakları saklıdır / All rights reserved.
 
 ---
 
